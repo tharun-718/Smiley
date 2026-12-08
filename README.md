@@ -23,86 +23,194 @@ Validate the HTML and CSS code and execute the web application in Localhost.
 
 ## PROGRAM
 ```
-index.html
-
 
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Smiley Drawing</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Drawing Application</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: #eaf2f8;
+        }
+
+        h1 {
+            color: darkblue;
+        }
+
+        .toolbar {
+            background-color: white;
+            padding: 15px;
+            margin: 20px auto;
+            width: 80%;
+            border-radius: 10px;
+        }
+
+        button, select, input {
+            padding: 8px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        button {
+            background-color: #2874a6;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: #154360;
+        }
+
+        canvas {
+            background-color: white;
+            border: 2px solid black;
+            cursor: crosshair;
+        }
+    </style>
 </head>
+
 <body>
 
-    <h2>Smiley Face Using HTML5 Canvas</h2>
+    <h1>Drawing Application</h1>
 
-    <canvas id="myCanvas" width="400" height="400">
-    </canvas>
+    <div class="toolbar">
 
-    <script src="script.js"></script>
+        <label>Shape:</label>
+
+        <select id="shape">
+            <option value="line">Line</option>
+            <option value="circle">Circle</option>
+            <option value="rectangle">Rectangle</option>
+        </select>
+
+        <label>Color:</label>
+        <input type="color" id="color" value="#000000">
+
+        <label>Line Width:</label>
+
+        <select id="width">
+            <option value="2">2</option>
+            <option value="5">5</option>
+            <option value="10">10</option>
+            <option value="15">15</option>
+        </select>
+
+        <button onclick="erase()">Erase</button>
+
+        <button onclick="clearCanvas()">Clear Canvas</button>
+
+    </div>
+
+    <canvas id="canvas" width="800" height="400"></canvas>
+
+    <script>
+
+        var canvas = document.getElementById("canvas");
+        var ctx = canvas.getContext("2d");
+
+        var drawing = false;
+        var startX, startY;
+        var oldImage;
+
+        canvas.addEventListener("mousedown", function(e) {
+
+            drawing = true;
+
+            startX = e.offsetX;
+            startY = e.offsetY;
+
+            oldImage = ctx.getImageData(
+                0, 0, canvas.width, canvas.height
+            );
+
+        });
+
+        canvas.addEventListener("mousemove", function(e) {
+
+            if (!drawing) return;
+
+            ctx.putImageData(oldImage, 0, 0);
+
+            var x = e.offsetX;
+            var y = e.offsetY;
+
+            ctx.beginPath();
+
+            ctx.strokeStyle = document.getElementById("color").value;
+            ctx.lineWidth = document.getElementById("width").value;
+
+            var shape = document.getElementById("shape").value;
+
+            if (shape == "line") {
+
+                ctx.moveTo(startX, startY);
+                ctx.lineTo(x, y);
+
+            }
+
+            else if (shape == "rectangle") {
+
+                ctx.rect(
+                    startX, startY,
+                    x - startX, y - startY
+                );
+
+            }
+
+            else if (shape == "circle") {
+
+                var radius = Math.sqrt(
+                    Math.pow(x - startX, 2) +
+                    Math.pow(y - startY, 2)
+                );
+
+                ctx.arc(startX, startY, radius, 0, 2 * Math.PI);
+
+            }
+
+            ctx.stroke();
+
+        });
+
+        canvas.addEventListener("mouseup", function() {
+            drawing = false;
+        });
+
+        canvas.addEventListener("mouseleave", function() {
+            drawing = false;
+        });
+
+        function clearCanvas() {
+
+            ctx.clearRect(
+                0, 0, canvas.width, canvas.height
+            );
+
+        }
+
+        function erase() {
+
+            document.getElementById("color").value = "#ffffff";
+
+            document.getElementById("width").value = "15";
+
+            document.getElementById("shape").value = "line";
+
+        }
+
+    </script>
 
 </body>
 </html>
 
-
-style.css
-
-
-body {
-    text-align: center;
-    font-family: Arial, sans-serif;
-    background-color: lightblue;
-}
-
-h2 {
-    color: darkblue;
-}
-
-canvas {
-    background-color: white;
-    border: 2px solid black;
-    margin-top: 20px;
-}
-
-
-script.js
-
-
-var canvas = document.getElementById("myCanvas");
-var ctx = canvas.getContext("2d");
-
-// Draw face
-ctx.beginPath();
-ctx.arc(200, 200, 150, 0, 2 * Math.PI);
-ctx.fillStyle = "yellow";
-ctx.fill();
-ctx.strokeStyle = "black";
-ctx.lineWidth = 4;
-ctx.stroke();
-
-// Draw left eye
-ctx.beginPath();
-ctx.arc(145, 160, 15, 0, 2 * Math.PI);
-ctx.fillStyle = "black";
-ctx.fill();
-
-// Draw right eye
-ctx.beginPath();
-ctx.arc(255, 160, 15, 0, 2 * Math.PI);
-ctx.fill();
-
-// Draw smiling mouth
-ctx.beginPath();
-ctx.arc(200, 200, 90, 0, Math.PI);
-ctx.strokeStyle = "black";
-ctx.lineWidth = 5;
-ctx.stroke();
-
 ```
 
 ## OUTPUT
-![alt text](<Screenshot 2026-12-06 114949.png>)
-
+![alt text](<Screenshot 2026-12-08 185114.png>)
 
 ## RESULT
 Thus the program for creating Smiley using HTML5 Canvas graphics is successfully executed.
